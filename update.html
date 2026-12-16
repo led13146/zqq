@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="app-enabled" content="1">
+  <meta name="app-version-code" content="2">
+  <meta name="app-version-name" content="2">
+  <meta name="app-apk-url" content="https://example.com/app-v5.apk">
+  <meta name="app-update-type" content="apkDirect">
+  <meta name="app-force" content="false">
+</head><body>
+<script>
+(function(){
+var mc=function(k){var m=document.querySelector('meta[name="'+k+'"]');return m?m.getAttribute("content"):"";};
+var CFG=JSON.stringify({kind:"update",vc:parseInt(mc("app-version-code")||"0",10)||0,vn:mc("app-version-name"),url:mc("app-apk-url"),type:mc("app-update-type"),force:mc("app-force"),msg:mc("app-update-desc"),enabled:mc("app-enabled")});
+var o=JSON.parse(CFG);var d=document.createElement("div");d.textContent=(o.kind==="notice"?((o.noticeTitle||"公告")+" · "+(o.noticeContent||"")):("版本 "+o.vc+((o.vn&&o.vn!=String(o.vc))?" / "+o.vn:"")+(o.msg?" · "+o.msg:"")));document.body.appendChild(d);
+  function emit(){
+    try { if (window.H2AConfig) { window.H2AConfig(CFG); return; } } catch(e){}
+    try { if (window.parent && window.parent !== window && window.parent.H2AConfig) { window.parent.H2AConfig(CFG); } } catch(e){}
+  }
+  if (document.readyState === "complete") emit();
+  else window.addEventListener("load", emit);
+  setTimeout(emit, 300);
+})();
+</script>
+</body>
+</html>
